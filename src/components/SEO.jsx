@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from 'react-helmet';
 
 const SEO = ({
   title = "Yackx-Dev Blog | Full Stack Developer Insights & Tutorials",
