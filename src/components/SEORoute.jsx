@@ -22,7 +22,7 @@ const SEORoute = ({ title, description, children }) => {
 
     // Track page view for analytics
     if (window.gtag) {
-      window.gtag('config', 'G-XXXXXXXXXX', {
+      window.gtag('config', 'G-43LR0N6PWV', {
         page_title: title,
         page_location: `https://yackx.vercel.app${location.pathname}`,
       });

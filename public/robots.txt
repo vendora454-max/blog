@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Main sitemap
-Sitemap: https://yackx-blog.vercel.app/sitemap.xml
+Sitemap: https://yackx.vercel.app/sitemap.xml
 
 # Allow crawling of main entry point
 Allow: /index.html

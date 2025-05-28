@@ -5,7 +5,7 @@ import { blogPosts } from '../src/data/blogPosts.js';
 
 // Generate sitemap during build
 const generateSitemap = () => {
-  const sitemapService = new SPASitemapService('https://yackx-blog.vercel.app');
+  const sitemapService = new SPASitemapService('https://yackx.vercel.app');
   const sitemapXML = sitemapService.generateSPASitemap(spaRoutes, blogPosts);
 
   // Write to public folder
