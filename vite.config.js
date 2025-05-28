@@ -29,4 +29,11 @@ export default defineConfig({
       },
     },
   },
+  // SEO-friendly configuration
+  server: {
+    host: true,
+  },
+  preview: {
+    host: true,
+  }
 })

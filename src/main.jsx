@@ -2,6 +2,12 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import './index.css';
+import { initGA } from './services/analytics.js'
+
+// Initialize Google Analytics
+if (import.meta.env.PROD) {
+  initGA();
+}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

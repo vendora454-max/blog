@@ -1,20 +1,117 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/public/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Yackx-Dev - Dedicated software developer focused on providing quality software and achieving collaboration" />
-    <meta name="keywords" content="software developer, web development, Laravel, React, Flutter, portfolio" />
-    <meta name="author" content="Yackx-Dev" />
-    <title>Yackx-Dev | Software Developer Portfolio</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Meta Tags -->
+  <title>Yannick | Full Stack Developer Insights & Tutorials</title>
+  <meta name="title" content="Yackx-Dev Blog | Full Stack Developer Insights & Tutorials" />
+  <meta name="description"
+    content="Explore in-depth tutorials, coding insights, and tech articles by Yackx-Dev. Learn Laravel, React, Flutter, and modern web development techniques from a dedicated full stack developer." />
+  <meta name="keywords"
+    content="software developer blog, web development tutorials, Laravel tutorials, React guides, Flutter development, full stack developer, coding blog, programming insights, tech articles, software engineering, JavaScript, PHP, mobile development, web design, developer portfolio" />
+  <meta name="author" content="Yackx-Dev" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="English" />
+  <meta name="revisit-after" content="7 days" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yackx.vercel.app/" />
+  <meta property="og:title" content="Yackx-Dev Blog | Full Stack Developer Insights & Tutorials" />
+  <meta property="og:description"
+    content="Explore in-depth tutorials, coding insights, and tech articles by Yackx-Dev. Learn Laravel, React, Flutter, and modern web development techniques." />
+  <meta property="og:image" content="https://yackx.vercel.app/og-image.png" />
+  <meta property="og:site_name" content="Yackx-Dev Blog" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://yackx.vercel.app/" />
+  <meta property="twitter:title" content="Yackx-Dev Blog | Full Stack Developer Insights & Tutorials" />
+  <meta property="twitter:description"
+    content="Explore in-depth tutorials, coding insights, and tech articles by Yackx-Dev. Learn Laravel, React, Flutter, and modern web development techniques." />
+  <meta property="twitter:image" content="https://yackx.vercel.app/twitter-image.png" />
+  <meta property="twitter:creator" content="@yackx_dev" />
+
+  <!-- Additional SEO Meta Tags -->
+  <meta name="theme-color" content="#000000" />
+  <meta name="msapplication-TileColor" content="#000000" />
+  <meta name="application-name" content="Yackx-Dev Blog" />
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://yackx.vercel.app/" />
+
+  <!-- Additional Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-T4BRNN7H');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Yackx-Dev Blog",
+      "description": "Full stack developer blog featuring tutorials, insights, and articles on Laravel, React, Flutter, and modern web development",
+      "url": "https://yackx.vercel.app/",
+      "author": {
+        "@type": "Person",
+        "name": "Yackx-Dev",
+        "url": "https://github.com/Yackx-tx",
+        "jobTitle": "Full Stack Software Developer",
+        "knowsAbout": ["Laravel", "React", "Flutter", "JavaScript", "PHP", "Web Development", "Mobile Development"]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Yackx-Dev"
+      },
+      "inLanguage": "en-US",
+      "copyrightYear": "2024",
+      "genre": ["Technology", "Programming", "Web Development", "Software Engineering"]
+    }
+    </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/src/main.jsx" as="script" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-43LR0N6PWV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-43LR0N6PWV');
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4BRNN7H" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+</body>
+
 </html>

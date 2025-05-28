@@ -64,15 +64,67 @@ const Navbar = () => {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-        {/* Logo */}
+        {/* Logo with Golden Light Animation */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex items-center"
+          className="flex items-center relative"
         >
-          <a href="#home" className="text-2xl font-heading font-bold text-accent">
-            YannickDev          </a>
+          <a href="#home" className="flex items-center relative group">
+            {/* Animated golden glow background */}
+            <motion.div
+              className="absolute inset-0 rounded-full bg-gradient-to-r from-yellow-400/20 via-amber-400/25 to-yellow-500/20 blur-md"
+              animate={{
+                scale: [1, 1.3, 1],
+                opacity: [0.3, 0.7, 0.3],
+                rotate: [0, 180, 360]
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            />
+
+
+            {/* Logo */}
+            <motion.img
+              src="/logo.svg"
+              alt="Yannick Logo"
+              className="h-16 w-auto relative z-10 transition-all duration-300 group-hover:scale-110"
+              whileHover={{
+                filter: "drop-shadow(0 0 25px rgba(251, 191, 36, 0.8)) brightness(1.1)"
+              }}
+              animate={{
+                filter: [
+                  "drop-shadow(0 0 5px rgba(251, 191, 36, 0.4))",
+                  "drop-shadow(0 0 15px rgba(245, 158, 11, 0.6))",
+                  "drop-shadow(0 0 8px rgba(251, 191, 36, 0.5))",
+                  "drop-shadow(0 0 5px rgba(251, 191, 36, 0.4))"
+                ]
+              }}
+              transition={{
+                duration: 4.5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            />
+
+            {/* Golden shine effect on hover */}
+            <motion.div
+              className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-yellow-300/20 to-transparent opacity-0 group-hover:opacity-100"
+              animate={{
+                x: [-100, 100],
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                repeatDelay: 2,
+                ease: "easeInOut"
+              }}
+            />
+          </a>
         </motion.div>
 
         {/* Desktop Navigation */}

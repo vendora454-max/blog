@@ -20,7 +20,7 @@ const ProjectsSection = () => {
     {
       id: 2,
       title: 'Student Management System',
-      description: 'A simple student management system using Laravel 12 technology for educational institutions to manage student records.',
+      description: 'A Digitalized student management system using Laravel 12 technology for educational institutions to manage student records.',
       technologies: ['Laravel 12', 'PHP', 'Blade', 'MySQL'],
       image: '/project2.jpg',
       demoUrl: 'https://github.com/Yackx-tx/sdms_laravel',
@@ -89,52 +89,86 @@ const ProjectsSection = () => {
             <motion.div
               key={project.id}
               variants={itemVariants}
-              className="project-card group"
+              className="relative h-80 perspective-1000"
               onClick={() => handleProjectClick(project)}
-              whileHover={{ y: -5 }}
-              transition={{ duration: 0.3 }}
             >
-              <div className="project-card-image">
-                <div className="absolute inset-0 bg-gradient-to-br from-secondary/30 to-accent/20 flex items-center justify-center">
-                  <div className="text-6xl font-bold text-textPrimary/20">
-                    {String(index + 1).padStart(2, '0')}
+              <motion.div
+                className="relative w-full h-full preserve-3d cursor-pointer"
+                whileHover={{ rotateY: 180 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                {/* Front Face */}
+                <div className="absolute inset-0 w-full h-full backface-hidden project-card group">
+                  <div className="project-card-image">
+                    <div className="absolute inset-0 bg-gradient-to-br from-secondary/30 to-accent/20 flex items-center justify-center">
+                      <div className="text-6xl font-bold text-textPrimary/20">
+                        {String(index + 1).padStart(2, '0')}
+                      </div>
+                    </div>
+                    <div className="absolute top-4 right-4">
+                      <div className="w-3 h-3 bg-accent rounded-full animate-pulse"></div>
+                    </div>
+                  </div>
+                  <div className="project-card-content">
+                    <h3 className="project-card-title">{project.title}</h3>
+                    <p className="project-card-description line-clamp-3">{project.description}</p>
+                    <div className="project-card-tech">
+                      {project.technologies.slice(0, 3).map((tech, techIndex) => (
+                        <span key={techIndex} className="tech-tag text-xs">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-4 text-accent text-sm font-medium">
+                      Hover to see details →
+                    </div>
                   </div>
                 </div>
-                <div className="absolute top-4 right-4">
-                  <div className="w-3 h-3 bg-accent rounded-full animate-pulse"></div>
+
+                {/* Back Face */}
+                <div
+                  className="absolute inset-0 w-full h-full backface-hidden project-card bg-gradient-to-br from-accent/10 to-secondary/20 border-accent/30"
+                  style={{ transform: "rotateY(180deg)" }}
+                >
+                  <div className="p-6 h-full flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-xl font-bold text-accent mb-4">{project.title}</h3>
+                      <p className="text-textPrimary/90 text-sm mb-4 leading-relaxed">{project.description}</p>
+                      <div className="mb-4">
+                        <h4 className="text-sm font-medium text-accent mb-2">Technologies:</h4>
+                        <div className="flex flex-wrap gap-2">
+                          {project.technologies.map((tech, techIndex) => (
+                            <span key={techIndex} className="tech-tag text-xs">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="project-card-links">
+                      <a
+                        href={project.demoUrl}
+                        className="project-link text-sm"
+                        onClick={(e) => e.stopPropagation()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Live Demo
+                      </a>
+                      <a
+                        href={project.repoUrl}
+                        className="project-link text-sm"
+                        onClick={(e) => e.stopPropagation()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub
+                      </a>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="project-card-content">
-                <h3 className="project-card-title">{project.title}</h3>
-                <p className="project-card-description">{project.description}</p>
-                <div className="project-card-tech">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span key={techIndex} className="tech-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="project-card-links">
-                  <a
-                    href={project.demoUrl}
-                    className="project-link"
-                    onClick={(e) => e.stopPropagation()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live Demo
-                  </a>
-                  <a
-                    href={project.repoUrl}
-                    className="project-link"
-                    onClick={(e) => e.stopPropagation()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
+              </motion.div>
             </motion.div>
           ))}
         </motion.div>
