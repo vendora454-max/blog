@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Main sitemap
+Sitemap: https://yackx-blog.vercel.app/sitemap.xml
+
+# Allow crawling of main entry point
+Allow: /index.html
+
+# Disallow build files and source maps
+Disallow: /assets/
+Disallow: /*.map$
+
+# Allow all static assets
+Allow: /images/
+Allow: /icons/
+Allow: /*.css$
+Allow: /*.js$

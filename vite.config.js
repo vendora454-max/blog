@@ -29,11 +29,11 @@ export default defineConfig({
       },
     },
   },
-  // SEO-friendly configuration
+  // SPA fallback for client-side routing
   server: {
-    host: true,
+    historyApiFallback: true,
   },
   preview: {
-    host: true,
+    historyApiFallback: true,
   }
 })

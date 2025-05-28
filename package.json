@@ -5,9 +5,30 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
+    "build": "npm run generate-sitemap && vite build",
+    "generate-sitemap": "node scripts/generateSitemap.js",
     "preview": "vite preview"
+  },
+  "reactSnap": {
+    "inlineCss": true,
+    "minifyHtml": {
+      "collapseWhitespace": false,
+      "removeComments": false
+    },
+    "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox"],
+    "crawlFrom": "/",
+    "include": [
+      "/",
+      "/about",
+      "/blog",
+      "/contact",
+      "/projects",
+      "/blog/category/laravel",
+      "/blog/category/react",
+      "/blog/category/flutter",
+      "/blog/getting-started-with-laravel-11",
+      "/blog/react-performance-optimization"
+    ]
   },
   "dependencies": {
     "@react-three/drei": "^10.0.8",
