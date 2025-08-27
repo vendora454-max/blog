@@ -50,16 +50,6 @@ const TimelineSection = () => {
       color: 'green',
       gradient: 'from-green-500/20 to-emerald-500/20',
       borderColor: 'border-green-500/30',
-      projects: [
-        {
-          name: 'Developer Team (CSS)',
-          description: 'Collaborative initiative focused on CSS basics and teamwork fundamentals.',
-          tech: ['CSS', 'HTML', 'Collaboration'],
-          repo: 'https://github.com/YC-Developers/Developer-team',
-          icon: FaPalette,
-          highlights: ['CSS Fundamentals', 'Team Collaboration', 'Version Control']
-        }
-      ]
     },
     {
       id: 'backend-development',
@@ -71,24 +61,6 @@ const TimelineSection = () => {
       color: 'purple',
       gradient: 'from-purple-500/20 to-violet-500/20',
       borderColor: 'border-purple-500/30',
-      projects: [
-        {
-          name: 'SDMS Laravel',
-          description: 'Student Management System with comprehensive CRUD functionality for educational institutions.',
-          tech: ['Laravel', 'PHP', 'Blade', 'MySQL'],
-          repo: 'https://github.com/Yackx-tx/sdms_laravel',
-          icon: FaGraduationCap,
-          highlights: ['Database Design', 'Authentication', 'CRUD Operations']
-        },
-        {
-          name: 'Task Manager Laravel',
-          description: 'Task management application with Laravel Blade templates and user authentication.',
-          tech: ['Laravel', 'PHP', 'Blade', 'MySQL'],
-          repo: 'https://github.com/Yackx-tx/taskmanager_laravel',
-          icon: FaClipboardList,
-          highlights: ['Task Management', 'User Authentication', 'Blade Templates']
-        }
-      ]
     },
     {
       id: 'frontend-development',
@@ -100,24 +72,6 @@ const TimelineSection = () => {
       color: 'blue',
       gradient: 'from-blue-500/20 to-cyan-500/20',
       borderColor: 'border-blue-500/30',
-      projects: [
-        {
-          name: 'Internship Task',
-          description: 'Professional internship project demonstrating JavaScript proficiency and problem-solving skills.',
-          tech: ['JavaScript', 'DOM Manipulation', 'ES6+'],
-          repo: 'https://github.com/Yackx-tx/Internship_Task',
-          icon: FaBriefcase,
-          highlights: ['Professional Development', 'JavaScript Mastery', 'Problem Solving']
-        },
-        {
-          name: 'Next.js Commerce',
-          description: 'Modern e-commerce platform built with Next.js and TypeScript, featuring advanced functionality.',
-          tech: ['Next.js', 'TypeScript', 'React', 'E-commerce'],
-          repo: 'https://github.com/Yackx-tx/nextjs-commerce',
-          icon: FaShoppingCart,
-          highlights: ['TypeScript', 'E-commerce', 'Modern React']
-        }
-      ]
     },
     {
       id: 'real-world-application',
@@ -129,16 +83,6 @@ const TimelineSection = () => {
       color: 'accent',
       gradient: 'from-yellow-500/20 to-orange-500/20',
       borderColor: 'border-yellow-500/30',
-      projects: [
-        {
-          name: 'NYANZA TSS',
-          description: 'Comprehensive recruitment management system for NYANZA TSS, solving real organizational challenges.',
-          tech: ['JavaScript', 'Full-Stack', 'Database Management'],
-          repo: 'https://github.com/Yackx-tx/NYANZA_TSS',
-          icon: FaBuilding,
-          highlights: ['Real-World Impact', 'System Architecture', 'Business Solutions']
-        }
-      ]
     }
   ];
 
@@ -430,46 +374,6 @@ const TimelineSection = () => {
                       <p className="text-textPrimary/80 leading-relaxed">{phase.description}</p>
                     </div>
 
-                    {/* Projects */}
-                    <div className="space-y-4">
-                      <h4 className="text-lg font-semibold text-accent mb-4">Key Projects:</h4>
-                      {phase.projects.map((project, projectIndex) => (
-                        <motion.div
-                          key={projectIndex}
-                          className="bg-primary/30 rounded-lg p-4 border border-secondary/20 hover:border-accent/30 transition-all duration-300 cursor-pointer"
-                          whileHover={{ scale: 1.02 }}
-                          onClick={() => window.open(project.repo, '_blank')}
-                        >
-                          <div className="flex items-start justify-between mb-3">
-                            <div className="flex items-center">
-                              <project.icon className="text-xl mr-3 text-accent" />
-                              <h5 className="font-bold text-lg">{project.name}</h5>
-                            </div>
-                            <FaExternalLinkAlt className="w-4 h-4 text-accent" />
-                          </div>
-                          <p className="text-sm text-textPrimary/70 mb-3">{project.description}</p>
-
-                          {/* Technologies */}
-                          <div className="flex flex-wrap gap-2 mb-3">
-                            {project.tech.map((tech, techIndex) => (
-                              <span key={techIndex} className="text-xs bg-secondary/20 px-2 py-1 rounded-full border border-secondary/30 flex items-center gap-1">
-                                <FaCode className="text-xs" />
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-
-                          {/* Highlights */}
-                          <div className="flex flex-wrap gap-2">
-                            {project.highlights.map((highlight, highlightIndex) => (
-                              <span key={highlightIndex} className="text-xs text-accent bg-accent/10 px-2 py-1 rounded-full border border-accent/30">
-                                {highlight}
-                              </span>
-                            ))}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
                   </motion.div>
                 </div>
               </motion.div>

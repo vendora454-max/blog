@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Components
 import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import ProjectsSection from './components/ProjectsSection';
-import SkillsSection from './components/SkillsSection';
-import TimelineSection from './components/TimelineSection';
-import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+
+// Pages
+import Home from './pages/Home';
+import About from './pages/About';
+import Projects from './pages/Projects';
+import Contact from './pages/Contact';
 
 // Loading component
 const LoadingScreen = () => (
@@ -34,30 +35,30 @@ function App() {
   }, []);
 
   return (
-    <AnimatePresence>
-      {loading ? (
-        <LoadingScreen key="loading" />
-      ) : (
-        <motion.div
-          key="app"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="relative"
-        >
-          <Navbar />
-          <main>
-            <HeroSection />
-            <AboutSection />
-            <ProjectsSection />
-            <SkillsSection />
-            <TimelineSection />
-            <ContactSection />
-          </main>
-          <Footer />
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <Router>
+      <AnimatePresence>
+        {loading ? (
+          <LoadingScreen key="loading" />
+        ) : (
+          <motion.div
+            key="app"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            className="relative"
+          >
+            <Navbar />
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+            <Footer />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Router>
   );
 }
 

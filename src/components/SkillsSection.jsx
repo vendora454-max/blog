@@ -1,5 +1,8 @@
-import { useState, useRef } from 'react';
+import React, { useState, useRef, Suspense } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+import WaveAnimation from './three/WaveAnimation';
 import {
   FaLaravel,
   FaPhp,
@@ -165,7 +168,22 @@ const SkillsSection = () => {
   };
 
   return (
-    <section id="skills" className="py-20 bg-primary relative">
+    <section id="skills" className="py-20 bg-primary relative overflow-hidden">
+      {/* Three.js Wave Background */}
+      <div className="absolute inset-0 -z-10 opacity-20">
+        <Canvas camera={{ position: [0, 2, 8], fov: 75 }}>
+          <ambientLight intensity={0.4} />
+          <directionalLight position={[0, 5, 5]} intensity={0.6} />
+          <Suspense fallback={null}>
+            <WaveAnimation width={60} height={60} intensity={0.8} />
+          </Suspense>
+          <OrbitControls
+            enableZoom={false}
+            enablePan={false}
+            enableRotate={false}
+          />
+        </Canvas>
+      </div>
       <div className="section-container">
         <motion.div
           ref={ref}
