@@ -1,8 +1,5 @@
 import React, { useRef, Suspense } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
-import DNAHelix from './three/DNAHelix';
 
 const AboutSection = () => {
   const ref = useRef(null);
