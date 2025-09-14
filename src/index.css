@@ -62,7 +62,7 @@
   }
 
   .project-card-image {
-    @apply h-48 bg-gradient-to-br from-secondary/50 to-accent/30 relative overflow-hidden;
+    @apply h-40 bg-gradient-to-br from-secondary/50 to-accent/30 relative overflow-hidden;
   }
 
   .project-card-content {

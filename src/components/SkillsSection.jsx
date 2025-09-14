@@ -1,5 +1,8 @@
-import { useState, useRef } from 'react';
+import React, { useState, useRef, Suspense } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+import WaveAnimation from './three/WaveAnimation';
 import {
   FaLaravel,
   FaPhp,
@@ -30,7 +33,7 @@ const SkillsSection = () => {
     {
       id: 1,
       name: 'Laravel',
-      level: 90,
+      level: 100,
       category: 'backend',
       description: 'Building robust web applications with Laravel PHP framework, including authentication, database management, and RESTful APIs.',
       icon: <FaLaravel className="text-red-500" />
@@ -38,7 +41,7 @@ const SkillsSection = () => {
     {
       id: 2,
       name: 'PHP',
-      level: 85,
+      level: 90,
       category: 'backend',
       description: 'Server-side scripting for web development, creating dynamic content and database interactions.',
       icon: <FaPhp className="text-purple-600" />
@@ -54,7 +57,7 @@ const SkillsSection = () => {
     {
       id: 4,
       name: 'MySQL',
-      level: 80,
+      level: 90,
       category: 'backend',
       description: 'Database design, optimization, and management for web applications.',
       icon: <SiMysql className="text-blue-600" />
@@ -62,7 +65,7 @@ const SkillsSection = () => {
     {
       id: 5,
       name: 'React',
-      level: 75,
+      level: 80,
       category: 'frontend',
       description: 'Building interactive user interfaces with React and its ecosystem.',
       icon: <FaReact className="text-blue-400" />
@@ -70,7 +73,7 @@ const SkillsSection = () => {
     {
       id: 6,
       name: 'JavaScript',
-      level: 80,
+      level: 90,
       category: 'frontend',
       description: 'Modern JavaScript for creating dynamic web applications and enhancing user experience.',
       icon: <FaJs className="text-yellow-400" />
@@ -165,7 +168,22 @@ const SkillsSection = () => {
   };
 
   return (
-    <section id="skills" className="py-20 bg-primary relative">
+    <section id="skills" className="py-20 bg-primary relative overflow-hidden">
+      {/* Three.js Wave Background */}
+      <div className="absolute inset-0 -z-10 opacity-20">
+        <Canvas camera={{ position: [0, 2, 8], fov: 75 }}>
+          <ambientLight intensity={0.4} />
+          <directionalLight position={[0, 5, 5]} intensity={0.6} />
+          <Suspense fallback={null}>
+            <WaveAnimation width={60} height={60} intensity={0.8} />
+          </Suspense>
+          <OrbitControls
+            enableZoom={false}
+            enablePan={false}
+            enableRotate={false}
+          />
+        </Canvas>
+      </div>
       <div className="section-container">
         <motion.div
           ref={ref}

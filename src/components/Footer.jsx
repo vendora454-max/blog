@@ -14,7 +14,7 @@ const Footer = () => {
             className="mb-6 md:mb-0"
           >
             <a href="#home" className="text-2xl font-heading font-bold text-accent">
-              Yackx-Dev
+              Yannick Gisubizo
             </a>
             <p className="mt-2 text-sm opacity-70">
               Dedicated software developer focused on quality and collaboration
