@@ -1,5 +1,7 @@
-import React, { useRef, Suspense } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { FaReact, FaLaravel, FaDocker, FaPython, FaNodeJs, FaAws, FaGitAlt } from "react-icons/fa";
+import { SiFlutter, SiNextdotjs, SiTailwindcss, SiTypescript, SiGraphql, SiTensorflow } from "react-icons/si";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -43,24 +45,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="py-20 bg-primary relative overflow-hidden">
-      {/* Three.js DNA Helix Background */}
-      <div className="absolute inset-0 -z-10 opacity-25">
-        <Canvas camera={{ position: [3, 0, 6], fov: 75 }}>
-          <ambientLight intensity={0.4} />
-          <directionalLight position={[2, 5, 5]} intensity={0.6} />
-          <Suspense fallback={null}>
-            <DNAHelix height={10} radius={2} segments={50} />
-          </Suspense>
-          <OrbitControls
-            enableZoom={false}
-            enablePan={false}
-            enableRotate={false}
-            autoRotate
-            autoRotateSpeed={0.2}
-          />
-        </Canvas>
-      </div>
+    <section id="about" className="py-20 bg-primary relative">
       <div className="section-container">
         <motion.div
           ref={ref}
