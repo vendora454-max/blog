@@ -1,20 +1,23 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import TileNavigation from './TileNavigation';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showTileNav, setShowTileNav] = useState(false);
   const location = useLocation();
 
   const navItems = [
     { id: '/', label: 'Home' },
     { id: '/about', label: 'About' },
     { id: '/projects', label: 'Projects' },
+    { id: '/blog', label: 'Blog' },
     { id: '/contact', label: 'Contact' },
   ];
 
-  useState(() => {
+  useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 50) {
         setScrolled(true);
@@ -23,11 +26,23 @@ const Navbar = () => {
       }
     };
 
+    const handleKeyPress = (event) => {
+      if (event.key === 'Escape') {
+        setShowTileNav(false);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', handleKeyPress);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyPress);
+    };
   }, []);
 
   const toggleMenu = () => setIsOpen(!isOpen);
+  const toggleTileNav = () => setShowTileNav(!showTileNav);
 
   return (
     <header
@@ -81,6 +96,16 @@ const Navbar = () => {
               {item.label}
             </Link>
           ))}
+
+          {/* Tile Navigation Toggle */}
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={toggleTileNav}
+            className="ml-4 px-4 py-2 bg-accent/20 border border-accent/30 rounded-lg text-accent hover:bg-accent/30 transition-all duration-300"
+          >
+            <span className="text-sm font-medium">Menu</span>
+          </motion.button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -140,6 +165,13 @@ const Navbar = () => {
           )}
         </AnimatePresence>
       </nav>
+
+      {/* Tile Navigation Overlay */}
+      <AnimatePresence>
+        {showTileNav && (
+          <TileNavigation />
+        )}
+      </AnimatePresence>
     </header>
   );
 };

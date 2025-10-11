@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import FloatingObjects from './three/FloatingObjects';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const ProjectsSection = () => {
   const ref = useRef(null);

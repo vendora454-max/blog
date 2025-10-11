@@ -1,51 +1,39 @@
-import { useRef, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
+import React, { useRef, useState, useEffect } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Points, PointMaterial } from '@react-three/drei';
 import * as THREE from 'three';
+import ParticleSystem from './ParticleSystem';
+import HolographicGrid from './HolographicGrid';
+import GlitchEffect from './GlitchEffect';
 
-const HeroBackground = ({ count = 2000 }) => {
-  const points = useRef();
-  
-  // Generate random points in 3D space
-  const particlesPosition = useMemo(() => {
-    const positions = new Float32Array(count * 3);
-    
-    for (let i = 0; i < count; i++) {
-      const i3 = i * 3;
-      positions[i3] = (Math.random() - 0.5) * 10;
-      positions[i3 + 1] = (Math.random() - 0.5) * 10;
-      positions[i3 + 2] = (Math.random() - 0.5) * 10;
-    }
-    
-    return positions;
-  }, [count]);
+const HeroBackground = ({ count = 3000 }) => {
+  const [mousePosition, setMousePosition] = useState([0, 0]);
+  const { viewport } = useThree();
 
-  useFrame((state) => {
-    const { clock } = state;
-    
-    if (points.current) {
-      points.current.rotation.x = Math.sin(clock.getElapsedTime() * 0.1) * 0.2;
-      points.current.rotation.y = Math.sin(clock.getElapsedTime() * 0.2) * 0.2;
-    }
-  });
+  // Mouse tracking for interactive effects
+  useEffect(() => {
+    const handleMouseMove = (event) => {
+      const x = (event.clientX / window.innerWidth) * 2 - 1;
+      const y = -(event.clientY / window.innerHeight) * 2 + 1;
+      setMousePosition([x, y]);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
 
   return (
     <group>
-      <Points
-        ref={points}
-        positions={particlesPosition}
-        stride={3}
-        frustumCulled={false}
-      >
-        <PointMaterial
-          transparent
-          color="#B8860B"
-          size={0.02}
-          sizeAttenuation={true}
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-        />
-      </Points>
+      {/* Advanced Particle System */}
+      <ParticleSystem count={count} mousePosition={mousePosition} />
+
+      {/* Holographic Grid */}
+      <HolographicGrid size={25} divisions={30} />
+
+      {/* Glitch Effects */}
+      <GlitchEffect position={[0, 2, -5]} size={[8, 6]} />
+      <GlitchEffect position={[-8, -1, -3]} size={[6, 4]} />
+      <GlitchEffect position={[8, 1, -7]} size={[5, 5]} />
     </group>
   );
 };

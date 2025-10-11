@@ -4,7 +4,6 @@ import { OrbitControls } from '@react-three/drei';
 import { motion } from 'framer-motion';
 import { FaBolt, FaLaptopCode } from 'react-icons/fa';
 import HeroBackground from './three/HeroBackground';
-import GeometricBackground from './three/GeometricBackground';
 
 const HeroSection = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -29,7 +28,7 @@ const HeroSection = () => {
           <ambientLight intensity={0.5} />
           <directionalLight position={[10, 10, 5]} intensity={1} />
           <Suspense fallback={null}>
-            <GeometricBackground count={isMobile ? 800 : 1500} />
+            <HeroBackground count={isMobile ? 2000 : 3000} />
           </Suspense>
           <OrbitControls
             enableZoom={false}
